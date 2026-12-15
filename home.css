@@ -1,0 +1,99 @@
+/* TV dimensions are proportional to a 16:9 viewport, including the embedded preview. */
+body.tv-preview { margin:0; background:#080a09; display:grid; place-items:center; min-height:100dvh }
+.tv-preview #app-sim { width:min(100vw,177.7778dvh); min-height:0; border:0; border-radius:0; box-shadow:none }
+#app-sim:has(.tv-home,.tv-library,.tv-settings) { aspect-ratio:16/9; min-height:0; height:auto; container-type:inline-size; border-color:#28332b }
+.tv-home,.tv-library,.tv-settings { position:absolute; inset:0; display:flex; background:#101311; font:500 1.3cqw/1.2 "Segoe UI",Arial,sans-serif; color:white; text-align:left }
+:is(.tv-home,.tv-library,.tv-settings) :where(.tv-nav,.tv-status,.tv-actions,.tv-track) button { display:flex; align-items:center; justify-content:center; gap:.7cqw; border:0; padding:0; color:inherit; background:transparent; font:inherit; cursor:pointer; border-radius:.65cqw }
+:is(.tv-home,.tv-library,.tv-settings) .tv-icon { display:inline-flex; width:1.7cqw; height:1.7cqw }
+.tv-icon svg { width:100%; height:100% }
+#app-sim [data-sim-focus]:focus { outline:3px solid white; outline-offset:-2px }
+#app-sim :is(.tv-home,.tv-library,.tv-settings) button:focus { outline:.24cqw solid white; outline-offset:.25cqw; box-shadow:0 0 0 .3cqw #101310 }
+.tv-nav { flex:none; z-index:2; display:flex; flex-direction:column; align-items:center; gap:1.1cqw; padding:5.8cqw 0 3cqw; width:8.4cqw; background:#121512; border-right:1px solid #ffffff15 }
+.tv-nav button { flex-direction:column; width:6.6cqw; height:6.3cqw; font-size:1.02cqw; color:#c3cbc5 }
+.tv-nav .tv-icon { width:2cqw; height:2cqw }
+.tv-nav button:last-child { margin-top:auto }
+.tv-nav [aria-current] { background:#233325; color:#9bf00b }
+.tv-nav button:focus,.tv-nav button:hover { background:#344536; color:white }
+.tv-main { position:relative; flex:1; min-width:0; padding:0 3.2cqw; isolation:isolate }
+.tv-status { position:absolute; top:2.05cqw; right:3.2cqw; left:3.2cqw; display:flex; align-items:center; gap:1.25cqw; z-index:1; font-size:1.4cqw; text-shadow:0 2px 5px #000 }
+.tv-status button { margin-right:auto; padding-right:.6cqw; text-shadow:inherit }
+.tv-avatar img { width:100%; height:100%; border-radius:50% }
+.tv-score { display:flex; align-items:center; gap:.38cqw; padding-left:.3cqw; font-size:1.22cqw; font-weight:600 }
+.tv-score b { display:grid; place-items:center; font:bold italic 1cqw Arial; border-radius:50%; width:1.42cqw; height:1.42cqw; background:white; color:#121512; text-shadow:none }
+.tv-avatar { display:grid; place-items:center; width:2.85cqw; height:2.85cqw; border-radius:50%; font-size:1.1cqw; font-weight:800; background:#107c10; border:.14cqw solid #a0ee86; text-shadow:none }
+.tv-status time { font-weight:600; font-variant-numeric:tabular-nums }
+.tv-hero { height:26.3cqw; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-top:5.3cqw }
+.tv-landscape,.tv-hero::before { position:absolute; top:0; left:0; width:100%; height:34cqw; object-fit:cover; object-position:60% 38%; z-index:-2 }
+.tv-hero::before { content:""; z-index:-1; background:linear-gradient(0deg,#101311 1%,transparent 36%,transparent 78%,#05070699),linear-gradient(90deg,#101311 0%,#101311c9 24%,transparent 74%) }
+.tv-hero::after { content:""; z-index:-3; position:absolute; inset:0 0 auto; height:34cqw; background:radial-gradient(ellipse at 70% 50%,var(--tint),#101311 75%) }
+.tv-eyebrow { display:flex; align-items:center; gap:.6cqw; font-size:1.16cqw; font-weight:700; color:#b0f36b }
+.tv-home .tv-title { margin:.45cqw 0 .65cqw; font:750 4.75cqw/1.05 "Segoe UI",Arial,sans-serif; letter-spacing:-.18cqw; color:white; text-shadow:0 .2cqw .9cqw #0005 }
+.tv-title.long { font-size:3.15cqw; max-width:53cqw; letter-spacing:-.1cqw }
+.tv-home .tv-meta { margin:0; color:#e4e9e6; font-size:1.32cqw; white-space:pre }
+.tv-actions { display:flex; gap:1.5cqw; margin-top:2.2cqw }
+.tv-actions button { height:3.8cqw; padding:0 1.75cqw; font-weight:700; background:#262c29ed; font-size:1.36cqw }
+.tv-actions button:first-child { background:#9bf00b; color:#102002 }
+.tv-actions button:hover { filter:brightness(1.18) }
+.tv-actions [aria-pressed=true] .tv-icon { color:#9bf00b }
+.tv-shelves { position:relative; overflow:hidden; height:26.1cqw; margin:0 -.8cqw }
+.tv-row { height:26.1cqw; padding:0 .8cqw }
+.tv-home .tv-row h3 { margin:0 0 1.1cqw; font:650 1.75cqw/1.25 "Segoe UI",Arial,sans-serif; letter-spacing:-.03cqw; color:white }
+.tv-track { display:grid; grid-template-columns:repeat(6,1fr); gap:1.3cqw }
+.tv-tile { min-width:0; text-align:center }
+.tv-track button { width:100%; position:relative; height:19cqw; background:linear-gradient(145deg,var(--tint),#101311); overflow:hidden; transition:transform 100ms ease-out }
+.tv-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.tv-fallback { padding:.8cqw; font-weight:bold; text-shadow:0 1px 3px #000 }
+.tv-track button:focus,.tv-track button:hover { transform:scale(1.025) }
+.tv-hints { display:flex; justify-content:flex-end; align-items:center; gap:.5cqw; font-size:1.13cqw; color:#d6ddd8; padding-top:.38cqw }
+.tv-caption { display:none; margin:.95cqw -.5cqw 0; font-size:1.24cqw; font-weight:650; line-height:1.35cqw; color:white; text-wrap:balance; overflow:hidden; -webkit-line-clamp:2; -webkit-box-orient:vertical }
+.tv-tile button:focus + .tv-caption,.tv-tile button:hover + .tv-caption { display:-webkit-box }
+.tv-hints b { display:grid; place-items:center; margin-left:.8cqw; width:1.55cqw; height:1.55cqw; color:#111; background:#edf1ec; border-radius:50%; font-size:1.03cqw }
+.tv-row h3 { display:flex; align-items:center; justify-content:space-between }
+.tv-row h3 span { color:#bcc6be; font:500 1.14cqw "Segoe UI",sans-serif; letter-spacing:0 }
+:is(.tv-home,.tv-library,.tv-settings) .sim-modal { background:#171c19; border:1px solid #3b4940; padding:1.7cqw; width:min(46cqw,100%); gap:1cqw }
+:is(.tv-home,.tv-library,.tv-settings) .sim-modal button { font-size:1.3cqw; padding:.85cqw; background:#27312a; border:0; color:white }
+:is(.tv-home,.tv-library,.tv-settings) .sim-modal button:focus { background:#9bf00b; color:#122000 }
+:is(.tv-home,.tv-library,.tv-settings) .sim-modal h3 { font-size:1.65cqw }
+.tv-empty { margin-top:10cqw }
+@media(prefers-reduced-motion:reduce){ .tv-track button { transition:none } }
+/* Keep the embedded TV below the site's sticky header. */
+#simulador #app-sim:has(.tv-home,.tv-library,.tv-settings) {
+  max-width: max(680px, calc((100dvh - 92px) * 16 / 9));
+  margin-inline:auto;
+  scroll-margin-top:82px;
+}
+
+/* Library shares the profile and navigation rail with Home. */
+.tv-library { background:radial-gradient(ellipse at 18% 0%,#203626,transparent 53%),#101311 }
+.tv-library .tv-main { display:flex; padding-top:6.5cqw }
+.tv-library .sim-main { padding:0 0 1.6cqw; gap:1cqw; margin-inline:-.8cqw }
+.tv-library :is(.sim-header,.sim-tabs-row,.sim-alpha-row,.sim-footer) { margin-inline:.8cqw }
+.tv-library .sim-h2 { font:700 2.8cqw "Segoe UI",sans-serif; letter-spacing:-.09cqw }
+.tv-library :is(.sim-count,.sim-bumper-hint,.sim-footer-meta) { font-size:1.14cqw; color:#becdc1 }
+.tv-library .sim-header { gap:1cqw }
+.tv-library :is(.sim-search-wrap,.sim-header button,.sim-pill) { padding:.68cqw 1.1cqw; border:0; background:#ffffff10; border-radius:.65cqw; font:600 1.22cqw "Segoe UI",sans-serif; color:white }
+.tv-library .sim-search-wrap { width:21cqw }
+.tv-library .sim-search-wrap:focus-within { outline:.21cqw solid white }
+.tv-library .sim-search-input { font:inherit; min-width:0 }
+.tv-library .sim-search-input::placeholder { color:#c2cec6 }
+.tv-library .sim-header button { max-width:20cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.tv-library .sim-pill { border-radius:2cqw; padding:.6cqw 1.3cqw }
+.tv-library .sim-alpha-row { gap:.27cqw }
+.tv-library .sim-alpha-btn { background:transparent; border:0; color:#e1e9e3; padding:.4cqw 0; font-size:1.18cqw }
+.tv-library .sim-alpha-btn.is-wide { padding-inline:.85cqw }
+.tv-library .sim-alpha-btn.is-empty { color:#78847b }
+.tv-library :is(.sim-alpha-btn,.sim-pill,.sim-chip-btn).is-active { color:#101b12; background:#9bf00b }
+.tv-library .sim-grid-scroll { padding:.8cqw; scrollbar-width:none; scroll-padding-block:.8cqw }
+.tv-library .sim-poster-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:1.3cqw }
+.tv-library .sim-poster-card { aspect-ratio:auto; background:none; border:none; box-shadow:none; overflow:visible; justify-content:flex-start; text-align:center }
+.tv-library .sim-poster-art { flex:none; width:100%; aspect-ratio:2/3; border-radius:.65cqw; overflow:hidden }
+#app-sim .tv-library .sim-poster-card:focus { box-shadow:none; outline:none }
+.tv-library .sim-poster-card:is(:focus,:hover) .sim-poster-art { outline:.24cqw solid white; outline-offset:.25cqw }
+.tv-library .sim-poster-card:focus strong { color:#b2fa50 }
+.tv-library .sim-poster-label { width:100%; padding:.8cqw 0 0; background:none }
+.tv-library .sim-poster-label strong { font:600 1.2cqw/1.2 "Segoe UI",sans-serif; text-wrap:balance }
+.tv-library .sim-poster-label span { display:none }
+.tv-library .sim-mini-badge { font-size:1.2cqw }
+.tv-library .sim-footer { border-color:#ffffff22; padding-top:.75cqw }
+.tv-library .sim-hint-btn { font-size:1.1cqw; color:white }
+.tv-library .tv-fallback { font-size:1.35cqw; font-weight:700 }

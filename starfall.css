@@ -1,0 +1,24 @@
+#app-sim:has(.sf-screen) { container-type:inline-size; height:auto; min-height:0; aspect-ratio:16/9 }
+.sf-screen { position:absolute; inset:0; padding:1.4cqw 2.8cqw; display:flex; flex-direction:column; justify-content:space-between; background:#101219; color:#f6f7ff; font:600 1.32cqw/1.15 "Segoe UI",sans-serif }
+.sf-head,.sf-hud,.sf-guide { display:flex; align-items:center; gap:1.4cqw }
+.sf-head { position:relative; padding-bottom:1cqw }
+.sf-head::after { content:""; height:.22cqw; position:absolute; bottom:0; left:0; right:0; background:linear-gradient(90deg,#9bf00b var(--progress,0%),#ffffff1a 0) }
+.sf-label { display:flex; flex-direction:column; gap:.35cqw; margin-right:auto; min-width:0 }
+.sf-label strong { color:#b7f55a; font-size:1.12cqw }
+.sf-label span { font-size:1.55cqw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.sf-timer { font-variant-numeric:tabular-nums; color:#c9d2dc }
+.sf-screen button { font:inherit; padding:.65cqw 1.25cqw; border:0; color:inherit; background:#29303a; border-radius:.6cqw; cursor:pointer }
+.sf-screen button:hover,.sf-screen button:focus { background:#a2ee41; color:#102000 }
+.sf-hud { justify-content:space-between; padding:0 .5cqw; color:#b8bed6; font-size:1.15cqw }
+.sf-name { font:italic 900 2.05cqw/1 "Segoe UI",sans-serif; letter-spacing:.15cqw; color:white }
+.sf-hud b { margin-left:.6cqw; font-size:1.5cqw; color:white; font-variant-numeric:tabular-nums }
+.sf-hud [data-sf=lives] { color:#ff748e; letter-spacing:.16cqw }
+.sf-hud [data-sf=combo] { color:#78eefa }
+.sf-hud [data-sf=pulse] { color:#baf859; display:inline-block; width:5.5cqw }
+.sf-screen canvas { display:block; width:100%; aspect-ratio:12/5; border-radius:1cqw; outline:1px solid #ffffff30; cursor:crosshair; touch-action:none }
+.sf-guide { font-size:1.19cqw; color:#d5dcef; gap:2cqw }
+.sf-guide strong { color:#77efed; margin-right:auto }
+.sf-screen .sim-modal { padding:2cqw; gap:1.2cqw; width:36cqw; background:#171e25 }
+.sf-screen .sim-modal h3,.sf-screen .sim-modal p { margin:0 }
+.sf-screen .sim-modal h3 { font-size:2cqw }
+.sf-screen .sim-modal p { font-size:1.3cqw; line-height:1.4 }
