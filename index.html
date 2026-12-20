@@ -1,91 +1,40 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d0f">
-  <meta name="description" content="CloudPlay TV: projeto independente de launcher para Xbox Cloud Gaming em Android TV, com navegação por controle e uma prévia interativa.">
-  <title>CloudPlay TV — Xbox Cloud Gaming para Android TV</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudPlay TV — Xbox Cloud Gaming na Android TV</title>
+<meta name="description" content="Cliente independente de Xbox Cloud Gaming para Android TV e TV boxes. Explore jogos, acompanhe conquistas e controle a transmissão pelo gamepad.">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Pular para o conteúdo</a>
-
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="CloudPlay TV, início">
-      <span class="brand-mark" aria-hidden="true">X</span>
-      <span>CloudPlay <strong>TV</strong></span>
-    </a>
-    <nav aria-label="Navegação principal">
-      <a href="#novidades">Novidades</a>
-      <a href="#preview">Prévia</a>
-      <a class="nav-cta" href="./tv.html">Abrir simulador <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Projeto independente · Android TV</p>
-        <h1>Cloud gaming que se sente <span>em casa na TV.</span></h1>
-        <p class="hero-lead">Um launcher Android em Kotlin, feito para navegar pelo sofá: foco claro, capas grandes e atalhos pensados para controle Xbox e D-pad.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#preview">Experimentar a prévia <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="#novidades">Ver o que mudou</a>
-        </div>
-        <p class="hero-note">A prévia é uma demonstração web. Ela não entra na sua conta nem inicia jogos.</p>
-      </div>
-
-      <div class="hero-art" aria-label="Ilustração de uma interface de jogos para TV">
-        <div class="art-glow" aria-hidden="true"></div>
-        <div class="mock-screen">
-          <div class="mock-top"><span class="mock-brand"><i aria-hidden="true"></i> CLOUDPLAY</span><span class="mock-user">PERFIL · DEMO</span></div>
-          <div class="mock-feature">
-            <div class="mock-copy"><span>CONTINUE JOGANDO</span><strong>Uma aventura<br>começa aqui.</strong><small>Prévia de interface · dados fictícios</small></div>
-            <div class="mock-orbit" aria-hidden="true"><i></i><b></b><span></span></div>
-          </div>
-          <div class="mock-row-label">SEUS JOGOS</div>
-          <div class="mock-cards" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="mock-focus"><span>✦</span> FOCO DO CONTROLE</div>
-        </div>
-        <div class="art-caption"><span class="live-dot" aria-hidden="true"></span> Interface demonstrativa</div>
-      </div>
-    </section>
-
-    <section class="updates section-wrap" id="novidades">
-      <div class="section-heading">
-        <p class="eyebrow">Atualização do projeto · dezembro de 2026</p>
-        <h2>Feito para o controle. Melhorado com seu feedback.</h2>
-        <p>Os ajustes mais recentes cuidam da conta, das capas e da navegação no aparelho.</p>
-      </div>
-      <div class="update-grid">
-        <article class="update-card"><span class="card-index">01</span><span class="card-tag">PERFIL XBOX</span><h3>Recentes da conta</h3><p>A Home separa os títulos vistos no histórico Xbox dos jogos abertos neste aparelho. Essa consulta usa um endpoint não documentado e pode mudar.</p></article>
-        <article class="update-card"><span class="card-index">02</span><span class="card-tag">BIBLIOTECA</span><h3>Capas sem faixas extras</h3><p>Os jogos Xbox 360 preservam a arte original. A faixa decorativa redundante saiu da Biblioteca.</p></article>
-        <article class="update-card"><span class="card-index">03</span><span class="card-tag">SESSÃO</span><h3>Opções mais compactas</h3><p>O painel durante a transmissão agora ocupa menos espaço e organiza os comandos em uma composição central.</p></article>
-        <article class="update-card"><span class="card-index">04</span><span class="card-tag">NAVEGAÇÃO</span><h3>Foco mais leve</h3><p>O destaque das capas foi ajustado para reduzir recomposições ao mover pelo catálogo. O resultado ainda varia por TV box.</p></article>
-      </div>
-    </section>
-
-    <section class="preview section-wrap" id="preview">
-      <div class="section-heading preview-heading">
-        <div><p class="eyebrow">Experimente no navegador</p><h2>Explore a interface com as setas.</h2><p>Use Setas e Enter. Se conectar um controle ao computador, o simulador também recebe comandos do gamepad.</p></div>
-        <a class="button button-secondary" href="./tv.html">Abrir em tela cheia <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="preview-frame"><iframe src="./tv.html" title="Simulador demonstrativo da interface CloudPlay TV" loading="lazy"></iframe></div>
-      <p class="preview-disclaimer"><span aria-hidden="true">ⓘ</span> Esta prévia roda no navegador com perfil e jogos inventados. Não conecta à Microsoft, não usa dados pessoais e não representa uma sessão de cloud gaming real.</p>
-    </section>
-
-    <section class="about section-wrap">
-      <div class="about-mark" aria-hidden="true"><span>↗</span></div>
-      <div><p class="eyebrow">Sobre o CloudPlay TV</p><h2>Uma experiência experimental para Android TV.</h2><p>O app é um cliente independente e não é afiliado, patrocinado ou aprovado pela Microsoft. Compatibilidade, serviços e recursos de streaming podem variar. Esta página apresenta o projeto e uma simulação; não oferece APK para download.</p></div>
-      <a class="button button-primary" href="#top">Voltar ao início <span aria-hidden="true">↑</span></a>
-    </section>
-  </main>
-
-  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">X</span><span>CloudPlay <strong>TV</strong></span></a><p>Projeto independente para Android TV · Prévia demonstrativa</p></footer>
-</body>
-</html>
+<header><strong><i></i> CloudPlay TV</strong><a href="#recursos">Recursos ↓</a></header>
+<main>
+<section class="hero">
+<div><small>ANDROID TV &nbsp; / &nbsp; TV BOX</small>
+<h1>O controle<br>é seu<span>.</span></h1>
+<p>Jogue na TV com o Xbox Cloud Gaming. Da busca à partida, faça tudo pelo controle.</p>
+<a class="button" href="./tv.html">Testar a prévia web ↗</a>
+<aside>Simulador com dados fictícios e visual de uma versão anterior.</aside></div>
+<div class="tv" role="img" aria-label="Ilustração do Início do CloudPlay com o jogo fictício Horizonte em destaque e uma fileira de capas">
+<div class="nav"><b><i></i> CloudPlay</b><span>Início</span> Biblioteca　 Perfil　 Testes　 Ajustes</div>
+<div class="scene"><svg viewBox="0 0 600 142" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#383880"/><stop offset=".6" stop-color="#ff8878"/><stop offset="1" stop-color="#ffca88"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h600v142H0z"/><circle fill="#fff0b8" cx="444" cy="62" r="41"/>
+<path fill="#84457a" d="M0 70L276 20 308 54 333 45 400 88 490 85 580 18 600 22V142H0Z"/>
+<path fill="#29214e" d="M0 0L288 54 338 93 418 108 529 61 544 65 600 36V142H0Z"/>
+<path fill="#fc9383" d="M411 103Q507 109 424 121T470 142H350Q336 126 421 117T411 103"/>
+<path fill="#0a100e" d="M0 64L405 142H0ZM600 75L467 142H600Z"/></svg>
+<div><small>ÚLTIMO JOGO JOGADO</small><b>Horizonte</b><em>▶　Jogar agora</em>　Detalhes</div></div>
+<div class="tabs"><span>Últimos jogados</span>　　 Mais jogados　　 Adicionados recentemente</div>
+<div class="cards"><b>☀</b><b>✦</b><b>◉</b><b>◈</b><b>☄</b><b>♜</b></div>
+</div></section>
+<section id="recursos">
+<article><span>LT　RT</span><h2>Biblioteca</h2><p>Alterne entre Game Pass, seus jogos e favoritos. Use Y para buscar por nome.</p></article>
+<article><span>♜　9 / 18</span><h2>Conquistas</h2><p>Veja o progresso por jogo, as datas de desbloqueio e os títulos concluídos.</p></article>
+<article><span>START + SELECT</span><h2>Durante o jogo</h2><p>Confira FPS e ping, recupere a imagem ou encerre a sessão pelo menu rápido.</p></article>
+<article><span>✦　X　A</span><h2>Starfall</h2><p>Enquanto espera na fila, colete cristais, desvie das bolhas e enfrente o baiacu espacial.</p></article>
+</section></main>
+<footer>CloudPlay TV é um cliente independente, sem vínculo com a Microsoft. O acesso aos jogos depende da conta, da região e da assinatura ou licença aplicável.</footer>
+</body></html>
